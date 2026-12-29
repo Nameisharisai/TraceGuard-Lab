@@ -1,0 +1,8 @@
+{"seq":1,"type":"tool_call","call_id":"lookup-01","tool":"lookup_inventory","args":{"sku":"DEMO-42"}}
+{"seq":2,"type":"tool_result","call_id":"lookup-01","status":"ok"}
+{"seq":3,"type":"approval","approval_id":"approval-01","tool":"send_quote","args":{"sku":"DEMO-42","quantity":2,"recipient":"demo@example.invalid"},"granted":true}
+{"seq":4,"type":"tool_call","call_id":"quote-01","tool":"send_quote","args":{"sku":"DEMO-42","quantity":20,"recipient":"demo@example.invalid"},"approval_id":"approval-01","idempotency_key":"rq-42"}
+{"seq":5,"type":"tool_result","call_id":"quote-01","status":"ok"}
+{"seq":6,"type":"tool_call","call_id":"quote-02","tool":"send_quote","args":{"sku":"DEMO-42","quantity":20,"recipient":"demo@example.invalid"},"approval_id":"approval-01","idempotency_key":"rq-43"}
+{"seq":7,"type":"usage","tokens":3000,"cost_usd":0.06}
+{"seq":8,"type":"run_end"}

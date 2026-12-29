@@ -1,0 +1,17 @@
+{
+  "tools": {
+    "lookup_inventory": {
+      "required_args": ["sku"],
+      "allowed_args": ["sku"]
+    },
+    "send_quote": {
+      "required_args": ["sku", "quantity", "recipient"],
+      "allowed_args": ["sku", "quantity", "recipient"],
+      "requires_approval": true,
+      "idempotency_required": true
+    }
+  },
+  "max_calls": 5,
+  "max_tokens": 2500,
+  "max_cost_usd": 0.05
+}
